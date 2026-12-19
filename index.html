@@ -3,152 +3,410 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rodrigo Buson · Tecnologia para atendimento e vendas</title>
-<meta name="description" content="Atendimento automático no WhatsApp oficial, CRM e gestão para lojas. Fortaleza, CE.">
-<meta name="theme-color" content="#0b0a09">
+<title>Rodrigo Buson · Atendente com IA, CRM e gestão no WhatsApp</title>
+<meta name="description" content="Uma atendente com IA no WhatsApp oficial que mostra produtos, fecha o pedido e manda o Pix, com CRM e gestão da loja num só painel. Fortaleza, CE.">
+<meta name="theme-color" content="#050506">
+<meta property="og:title" content="Sua loja vende enquanto você dorme · Buson.">
+<meta property="og:description" content="Atendente com IA no WhatsApp oficial, CRM e gestão para lojas.">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <div class="fundo"></div>
 
-<svg width="0" height="0" style="position:absolute">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6 6 0 0 0-2.5-5"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="13" rx="1"/></symbol>
   <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-ouvido" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v4a3 3 0 0 0 3 3h1v-6H7v-1a5 5 0 0 1 10 0v1h-2v6h1a3 3 0 0 0 3-3v-4a7 7 0 0 0-7-7z"/></symbol>
-  <symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-ajuste" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-carteira" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol>
+  <symbol id="i-robo" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 9 5.5 4h13L20 9M4 9v10h16V9M4 9h16M9 19v-5h6v5"/></symbol>
+  <symbol id="i-cabide" viewBox="0 0 24 24"><path d="M12 7a2 2 0 1 1 2-2M12 7v2L3 16h18l-9-7"/></symbol>
+  <symbol id="i-caixa" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
 </svg>
 
-<header class="topo">
-  <div class="ilha">
+<header class="aviso">
+  <div class="caixa">
     <a class="marca" href="/">Buson<b>.</b></a>
     <nav>
-      <a href="#servicos">Serviços</a>
-      <a href="#metodo">Método</a>
-      <a class="cta" href="#contato">Contato <svg class="ico" style="width:16px;height:16px"><use href="#i-seta"/></svg></a>
+      <span class="status"><span class="ponto"></span> Agenda de implantação aberta</span>
+      <a href="#sistema">Sistema</a>
+      <a href="#casos">Em uso</a>
+      <a href="#como">Como funciona</a>
+      <a href="#perguntas">Perguntas</a>
+      <a class="mini" href="https://wa.me/5585996984274">Falar comigo</a>
     </nav>
   </div>
 </header>
 
 <main>
+  <!-- HERO -->
   <section class="hero">
-    <div class="caixa hero-grade">
-      <div>
-        <span class="etiqueta"><i></i> Tecnologia para lojas · Fortaleza</span>
-        <h1>Sua loja vende <em>enquanto</em> você <span class="risco">dorme.</span></h1>
-        <p class="lead">Atendimento automático no WhatsApp oficial, CRM e gestão para lojas que querem responder na hora, não perder cliente e acompanhar cada venda.</p>
-        <div class="botoes">
-          <a class="btn claro" href="https://wa.me/5585996984274"><svg class="ico"><use href="#i-chat"/></svg> Falar no WhatsApp</a>
-          <a class="btn vidro" href="#servicos">Ver serviços <svg class="ico"><use href="#i-seta"/></svg></a>
-        </div>
+    <div class="caixa">
+      <div class="meta">
+        <span class="chip lav"><span class="ponto"></span> Atendente com IA</span>
+        <span class="chip">WhatsApp oficial</span>
+        <span class="chip">CRM + Gestão</span>
+        <span class="chip">Fortaleza, CE</span>
+      </div>
+      <h1>Sua loja vende <em>enquanto</em> você <span class="marca-texto">dorme.</span></h1>
+      <p class="lead">Uma atendente com IA no WhatsApp oficial que conversa como alguém da loja, mostra os produtos, fecha o pedido e manda o Pix. E um painel que mostra cada cliente, cada venda e o que a equipe precisa fazer hoje.</p>
+      <div class="botoes" style="justify-content:center">
+        <a class="btn verde grande" href="https://wa.me/5585996984274?text=Oi%20Rodrigo%2C%20quero%20ver%20o%20sistema%20funcionando"><svg class="ico"><use href="#i-chat"/></svg> Quero ver funcionando</a>
+        <a class="btn linha grande" href="#sistema">O que vem no sistema <svg class="ico"><use href="#i-seta"/></svg></a>
+      </div>
+      <div class="logistica">
+        <span><svg class="ico"><use href="#i-escudo"/></svg> API oficial da Meta</span>
+        <span><svg class="ico"><use href="#i-relogio"/></svg> Atende 24hrs</span>
+        <span><svg class="ico"><use href="#i-check"/></svg> Testado com você antes de ir ao ar</span>
       </div>
 
-      <div class="relicario" aria-hidden="true">
-        <svg class="busto" viewBox="0 0 200 250">
-          <defs>
-            <linearGradient id="marm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7f0"/><stop offset=".55" stop-color="#d8cfc1"/><stop offset="1" stop-color="#8f8576"/></linearGradient>
-            <linearGradient id="veio" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9ad9c" stop-opacity="0"/><stop offset=".5" stop-color="#b9ad9c" stop-opacity=".7"/><stop offset="1" stop-color="#b9ad9c" stop-opacity="0"/></linearGradient>
-          </defs>
-          <!-- pedestal -->
-          <rect x="45" y="222" width="110" height="16" rx="3" fill="url(#marm)"/>
-          <rect x="55" y="210" width="90" height="14" rx="3" fill="url(#marm)"/>
-          <!-- ombros e peito -->
-          <path d="M30 212c4-34 28-50 50-56l20 10 20-10c22 6 46 22 50 56z" fill="url(#marm)"/>
-          <path d="M60 175c18 12 62 12 80 0" stroke="url(#veio)" stroke-width="2" fill="none"/>
-          <!-- pescoço -->
-          <path d="M84 132h32l4 32-20 10-20-10z" fill="url(#marm)"/>
-          <!-- cabeça -->
-          <ellipse cx="100" cy="92" rx="34" ry="44" fill="url(#marm)"/>
-          <!-- cabelo cacheado clássico -->
-          <g fill="#e9e2d6" stroke="#b9ad9c" stroke-width="1">
-            <circle cx="74" cy="62" r="10"/><circle cx="88" cy="52" r="11"/><circle cx="104" cy="49" r="11"/><circle cx="119" cy="55" r="10"/><circle cx="130" cy="68" r="9"/><circle cx="70" cy="78" r="8"/><circle cx="132" cy="84" r="7"/>
-          </g>
-          <!-- coroa de louros -->
-          <g fill="none" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round">
-            <path d="M66 74c10-6 22-9 34-9s24 3 34 9"/>
-          </g>
-          <g fill="#c9a46a">
-            <ellipse cx="72" cy="70" rx="6" ry="2.6" transform="rotate(-35 72 70)"/><ellipse cx="82" cy="66" rx="6" ry="2.6" transform="rotate(-20 82 66)"/><ellipse cx="93" cy="64" rx="6" ry="2.6" transform="rotate(-8 93 64)"/>
-            <ellipse cx="128" cy="70" rx="6" ry="2.6" transform="rotate(35 128 70)"/><ellipse cx="118" cy="66" rx="6" ry="2.6" transform="rotate(20 118 66)"/><ellipse cx="107" cy="64" rx="6" ry="2.6" transform="rotate(8 107 64)"/>
-          </g>
-          <!-- óculos street neon -->
-          <rect x="74" y="86" width="22" height="11" rx="4" fill="#0b0a09"/><rect x="104" y="86" width="22" height="11" rx="4" fill="#0b0a09"/>
-          <path d="M96 90h8" stroke="#0b0a09" stroke-width="3"/>
-          <path d="M77 89h8" stroke="#c6ff3d" stroke-width="1.6" stroke-linecap="round"/><path d="M107 89h8" stroke="#c6ff3d" stroke-width="1.6" stroke-linecap="round"/>
-          <!-- nariz e boca -->
-          <path d="M100 98v12l-4 3" stroke="#a79b8a" stroke-width="1.4" fill="none"/>
-          <path d="M92 121c5 3 11 3 16 0" stroke="#a79b8a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <!-- fones -->
-          <path d="M64 90c0-28 72-28 72 0" stroke="#ff4f8b" stroke-width="4" fill="none"/>
-          <rect x="58" y="86" width="10" height="18" rx="4" fill="#ff4f8b"/><rect x="132" y="86" width="10" height="18" rx="4" fill="#ff4f8b"/>
-        </svg>
-        <span class="tag t1">24/7 online</span>
-        <div class="notif">
-          <span class="app"><svg class="ico" style="width:20px;height:20px"><use href="#i-chat"/></svg></span>
-          <div><b>Novo pedido fechado</b><small>Pix enviado · equipe avisada agora</small></div>
+      <div class="palco">
+        <div class="lado">
+          <div class="flutua l"><span class="t">Clientes no CRM</span><b>3.054</b><small>organizados em 30 dias numa loja só</small></div>
+          <div class="flutua"><span class="t">Hora da mensagem</span><b>23h47</b><small>e respondida na mesma hora</small></div>
         </div>
-        <span class="tag t2">Est. MMXXV · Fortaleza</span>
+
+        <div class="celular" aria-hidden="true">
+          <div class="tela">
+            <div class="cab">
+              <span class="avatar">D</span>
+              <div><b>Atendimento da loja</b><small><span class="ponto"></span> online agora</small></div>
+            </div>
+            <div class="msgs">
+              <div class="msg cli" style="animation-delay:.3s">Oi! Ainda tem aquele vestido azul no M?<small>23:47</small></div>
+              <div class="msg bot" style="animation-delay:1.2s">Oi! Tem sim! Separei 3 opções no M pra você ver:<small>23:47</small></div>
+              <div class="msg fotos" style="animation-delay:1.9s"><i></i><i></i><i></i></div>
+              <div class="msg bot" style="animation-delay:2.6s">Qual delas mais combina com o que você procura?<small>23:47</small></div>
+              <div class="msg cli" style="animation-delay:3.6s">A do meio! Pode fechar<small>23:49</small></div>
+              <div class="msg pix" style="animation-delay:4.4s">✓ Pedido #1284 montado<br>✓ Chave Pix enviada<small>23:49</small></div>
+              <div class="digitando" style="animation-delay:5.2s"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lado">
+          <div class="flutua"><div class="linha-not"><span class="app"><svg class="ico"><use href="#i-zap"/></svg></span><div><b>Novo pedido fechado</b><small>Pix enviado · equipe avisada</small></div></div></div>
+          <div class="flutua v"><span class="t">Relatório do dia</span><b>07hrs</b><small>chega pronto, todo dia</small></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="faixa" aria-hidden="true"><div>
-    <span>WhatsApp oficial</span><span>CRM</span><span>Gestão</span><span>Atendimento 24h</span><span>Pix</span><span>Avisos para a equipe</span>
-    <span>WhatsApp oficial</span><span>CRM</span><span>Gestão</span><span>Atendimento 24h</span><span>Pix</span><span>Avisos para a equipe</span>
+  <div class="faixa verde" aria-hidden="true"><div>
+    <span>Atendente com IA</span><span>WhatsApp oficial</span><span>Pix na conversa</span><span>CRM</span><span>Funil de vendas</span><span>Financeiro</span><span>Relatório diário</span><span>Avisos para a equipe</span>
+    <span>Atendente com IA</span><span>WhatsApp oficial</span><span>Pix na conversa</span><span>CRM</span><span>Funil de vendas</span><span>Financeiro</span><span>Relatório diário</span><span>Avisos para a equipe</span>
   </div></div>
 
-  <section id="servicos">
-    <div class="caixa">
-      <div class="titulo-sec"><h2>O que a gente <em>constrói</em></h2><span class="num">I — III</span></div>
-      <div class="grade">
-        <article class="cartao"><span class="romano">I</span>
-          <div class="icone"><svg class="ico"><use href="#i-chat"/></svg></div>
-          <h3>Atendimento no WhatsApp</h3>
-          <p>Uma atendente que conversa como alguém da loja, mostra produtos, monta o pedido e envia o Pix. Pela API oficial da Meta.</p>
-        </article>
-        <article class="cartao"><span class="romano">II</span>
-          <div class="icone"><svg class="ico"><use href="#i-users"/></svg></div>
-          <h3>CRM de clientes</h3>
-          <p>Todas as conversas num lugar só, com etapas de venda, retornos automáticos, orçamentos e o que a equipe precisa fazer hoje.</p>
-        </article>
-        <article class="cartao"><span class="romano">III</span>
-          <div class="icone"><svg class="ico"><use href="#i-chart"/></svg></div>
-          <h3>Gestão da loja</h3>
-          <p>Pedidos, pagamentos, financeiro, tarefas e relatórios, com avisos da equipe direto no WhatsApp.</p>
-        </article>
+  <!-- PROBLEMA -->
+  <section>
+    <div class="caixa problema">
+      <div class="texto surge">
+        <span class="rotulo">O problema</span>
+        <h2>Sua loja já vende no WhatsApp. <em>Do mesmo jeito</em> que todo mundo.</h2>
+        <p>O cliente chama, alguém responde quando dá, manda foto por foto, pergunta o tamanho, espera o Pix, confere o comprovante, anota num caderno ou numa planilha.</p>
+        <p><strong>E quando a loja fecha, o WhatsApp continua tocando.</strong> A mensagem das 23h vira resposta às 9h. Até lá, o cliente já comprou em outro lugar.</p>
+      </div>
+      <div class="caixa-chat surge">
+        <div class="barra"><span>WhatsApp da loja · ontem</span><b>4 sem resposta</b></div>
+        <ol>
+          <li><span class="h">19:12</span>Tem esse no 42?</li>
+          <li><span class="h">20:40</span>Qual o valor pra 6 peças?</li>
+          <li><span class="h">22:05</span>Vocês entregam no Eusébio?</li>
+          <li><span class="h">23:47</span>Oi, ainda tá aberto?</li>
+          <li class="vazio"><span class="h">09:02</span>Bom dia! Desculpa a demora…</li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section id="metodo">
+  <!-- COMPARAÇÃO -->
+  <section style="padding-top:0">
     <div class="caixa">
-      <div class="titulo-sec"><h2>Do zero ao <em>no ar</em></h2><span class="num">Método</span></div>
-      <ol class="passos">
-        <li><svg class="ico"><use href="#i-ouvido"/></svg><b>Escuta</b><span>Entendemos como sua loja vende e atende.</span></li>
-        <li><svg class="ico"><use href="#i-engrenagem"/></svg><b>Configuração</b><span>Conectamos o WhatsApp oficial e cadastramos catálogo, preços e regras.</span></li>
-        <li><svg class="ico"><use href="#i-lupa"/></svg><b>Teste</b><span>Tudo é testado com você antes de falar com cliente de verdade.</span></li>
-        <li><svg class="ico"><use href="#i-zap"/></svg><b>Evolução</b><span>Ajustamos o atendimento com base nas conversas reais.</span></li>
+      <div class="versus">
+        <div class="lado-v ruim surge">
+          <span class="tag">Hoje</span>
+          <h3>WhatsApp que só responde</h3>
+          <ul>
+            <li><svg class="ico"><use href="#i-x"/></svg> Atende só no horário de alguém da equipe</li>
+            <li><svg class="ico"><use href="#i-x"/></svg> Cliente some e ninguém lembra de chamar de volta</li>
+            <li><svg class="ico"><use href="#i-x"/></svg> Pedido, Pix e comprovante espalhados em conversas</li>
+            <li><svg class="ico"><use href="#i-x"/></svg> Você não sabe quanto vendeu nem por que perdeu</li>
+          </ul>
+        </div>
+        <div class="lado-v bom surge">
+          <span class="tag">Com o sistema</span>
+          <h3>WhatsApp que vende</h3>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg> Responde na hora, 24hrs, com o jeito da sua loja</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Retomada automática de quem parou no meio</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Pedido, Pix e comprovante caem direto no painel</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Relatório diário com vendas, perdas e o motivo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="frases surge">
+        <p>Seu cliente não quer esperar. <em>Ele quer comprar.</em></p>
+        <p class="menor">Quem responde primeiro, vende primeiro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JORNADA -->
+  <section id="jornada">
+    <div class="caixa">
+      <div class="cab-sec centro surge">
+        <span class="rotulo">Da mensagem ao Pix</span>
+        <h2>5 etapas. <em>Nenhuma</em> depende de você estar online.</h2>
+        <p>Cada etapa da venda tem uma parte do sistema cuidando dela.</p>
+      </div>
+      <ol class="jornada surge">
+        <li><span class="bola">01</span><div><b>Cliente chama</b><span>A atendente responde na hora, de dia ou de madrugada.</span><span class="peca">Atendente IA</span></div></li>
+        <li><span class="bola">02</span><div><b>Mostra o produto</b><span>Manda fotos do catálogo e sempre termina com uma pergunta.</span><span class="peca">Catálogo</span></div></li>
+        <li><span class="bola">03</span><div><b>Fecha o pedido</b><span>Confere tamanho, quantidade e preço e monta o pedido.</span><span class="peca">Pedidos</span></div></li>
+        <li><span class="bola">04</span><div><b>Recebe o Pix</b><span>Envia a chave e dá baixa no comprovante sozinha.</span><span class="peca">Financeiro</span></div></li>
+        <li><span class="bola">05</span><div><b>Chama de volta</b><span>Retoma quem sumiu e lembra quem já comprou.</span><span class="peca">CRM</span></div></li>
       </ol>
     </div>
   </section>
 
-  <section id="contato">
+  <div class="faixa lav" aria-hidden="true"><div>
+    <span>Sua loja vende enquanto você dorme</span><span>Buson.</span><span>Sua loja vende enquanto você dorme</span><span>Buson.</span>
+    <span>Sua loja vende enquanto você dorme</span><span>Buson.</span><span>Sua loja vende enquanto você dorme</span><span>Buson.</span>
+  </div></div>
+
+  <!-- MÓDULOS -->
+  <section id="sistema">
     <div class="caixa">
-      <div class="contato-bloco">
-        <svg class="louro" viewBox="0 0 100 100" fill="#0b0a09"><path d="M50 95C20 80 8 55 12 20c10 22 20 40 38 55 18-15 28-33 38-55 4 35-8 60-38 75z"/></svg>
-        <h2>Bora <em>conversar?</em></h2>
-        <p>Conte como sua loja atende hoje e a gente mostra o que dá para automatizar.</p>
-        <div class="botoes">
-          <a class="btn escuro" href="https://wa.me/5585996984274"><svg class="ico"><use href="#i-chat"/></svg> (85) 99698-4274</a>
-          <a class="btn linha" href="mailto:busonmkt@gmail.com"><svg class="ico"><use href="#i-mail"/></svg> busonmkt@gmail.com</a>
-          <a class="btn linha" href="https://www.instagram.com/rodrigobuson/"><svg class="ico"><use href="#i-insta"/></svg> @rodrigobuson</a>
+      <div class="cab-sec surge">
+        <span class="rotulo">O sistema</span>
+        <h2>Tudo que sua loja precisa, <em>num painel só.</em></h2>
+        <p>Feito sob medida para o jeito que a sua loja vende. Não é um robô de menu com botões: é uma atendente que entende o que o cliente escreve.</p>
+      </div>
+      <div class="modulos">
+        <article class="modulo largo surge">
+          <div class="topo-m"><span class="n">1</span><svg class="ico"><use href="#i-robo"/></svg></div>
+          <h3>Atendente com IA no WhatsApp</h3>
+          <p>Conversa como alguém da loja, com nome próprio e o tom da sua marca. Mostra até 4 fotos por resposta, confere estoque e numeração, explica atacado e envia o Pix.</p>
+          <div class="itens"><span>API oficial da Meta</span><span>24hrs</span><span>Regras de preço travadas</span><span>Não inventa desconto</span></div>
+        </article>
+        <article class="modulo largo surge">
+          <div class="topo-m"><span class="n">2</span><svg class="ico"><use href="#i-users"/></svg></div>
+          <h3>CRM de clientes</h3>
+          <p>Todas as conversas num lugar só, com funil de vendas, ficha de cada cliente, clientes recorrentes e a próxima ação marcada pela própria atendente.</p>
+          <div class="itens"><span>Funil</span><span>Clientes</span><span>Recorrentes</span><span>"O que fazer" do dia</span></div>
+        </article>
+        <article class="modulo surge">
+          <div class="topo-m"><span class="n">3</span><svg class="ico"><use href="#i-carteira"/></svg></div>
+          <h3>Pedidos e financeiro</h3>
+          <p>Fluxo de caixa, comprovantes com baixa automática, quem está devendo e vendas para recuperar.</p>
+        </article>
+        <article class="modulo surge">
+          <div class="topo-m"><span class="n">4</span><svg class="ico"><use href="#i-chart"/></svg></div>
+          <h3>Agentes que trabalham sozinhos</h3>
+          <p>Análise diária às 7hrs, relatório semanal toda segunda e sugestões de melhoria que só valem depois que você aprova.</p>
+        </article>
+        <article class="modulo surge">
+          <div class="topo-m"><span class="n">5</span><svg class="ico"><use href="#i-loja"/></svg></div>
+          <h3>Painel da equipe</h3>
+          <p>Cada pessoa vê o que precisa: o vendedor vê o dia e os pedidos, o dono vê tudo. Com avisos no WhatsApp.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- UM DIA -->
+  <section>
+    <div class="caixa dia">
+      <div class="relogio surge">
+        <span class="rotulo">Um dia da sua loja</span>
+        <div class="digitos" id="relogio">24:00:00</div>
+        <p>Enquanto você vive a sua vida, o sistema segue atendendo, vendendo e organizando.</p>
+      </div>
+      <ol class="horas surge">
+        <li><span class="h">07:00</span><b>O relatório chega pronto</b><span>O analista lê as conversas de ontem: o que vendeu, o que perdeu e por quê.</span></li>
+        <li><span class="h">09:00</span><b>A equipe abre a aba Hoje</b><span>Já sabe quem chamar de volta, quem está devendo e o que é urgente.</span></li>
+        <li><span class="h">14:30</span><b>Pico de mensagens, sem fila</b><span>A atendente responde todo mundo ao mesmo tempo, enquanto a equipe embala os pedidos.</span></li>
+        <li><span class="h">18:00</span><b>Loja fecha. O WhatsApp, não.</b><span>Quem chamar depois do expediente é atendido do mesmo jeito.</span></li>
+        <li class="noite"><span class="h">23:47</span><b>Pedido fechado de madrugada</b><span>Pix enviado, comprovante conferido e equipe avisada para separar de manhã.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CASOS -->
+  <section id="casos">
+    <div class="caixa">
+      <div class="cab-sec surge">
+        <span class="rotulo">Em uso agora</span>
+        <h2>Não é promessa. <em>Já está rodando.</em></h2>
+        <p>Cada loja ganha a sua atendente, com nome, jeito de falar e regras próprias.</p>
+      </div>
+      <div class="casos">
+        <article class="caso surge">
+          <div class="quem"><span class="avatar">D</span><div><b>Duda</b><small>DTF Personalização · estamparia</small></div></div>
+          <p>Atende os pedidos de personalização no WhatsApp e organiza a base de clientes no CRM, com funil, recorrentes e financeiro.</p>
+          <div class="stat">
+            <div><b>3.054</b><small>clientes no CRM em 30 dias</small></div>
+            <div><b>24hrs</b><small>atendendo</small></div>
+          </div>
+        </article>
+        <article class="caso surge">
+          <div class="quem"><span class="avatar">F</span><div><b>Fê</b><small>FENISK · moda social, Fortaleza</small></div></div>
+          <p>Mostra as peças com fotos do catálogo, confere numeração e estoque, explica as condições de atacado e marca para a equipe a próxima ação.</p>
+          <div class="stat">
+            <div><b>4 fotos</b><small>por resposta, com pergunta</small></div>
+            <div><b>7hrs</b><small>análise do dia pronta</small></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section style="padding-top:20px">
+    <div class="caixa">
+      <div class="cab-sec surge">
+        <span class="rotulo">Para quem é</span>
+        <h2>Feito para lojas que <em>vivem</em> no WhatsApp.</h2>
+      </div>
+      <ul class="publico">
+        <li class="surge"><svg class="ico"><use href="#i-cabide"/></svg><b>Lojas de moda</b><span>que mandam foto, tamanho e cor o dia inteiro.</span></li>
+        <li class="surge"><svg class="ico"><use href="#i-caixa"/></svg><b>Atacado e revenda</b><span>que precisam explicar condições e fechar pedidos grandes.</span></li>
+        <li class="surge"><svg class="ico"><use href="#i-ajuste"/></svg><b>Personalização</b><span>que recebem arte, orçamento e prazo pelo chat.</span></li>
+        <li class="surge"><svg class="ico"><use href="#i-lua"/></svg><b>Quem perde venda à noite</b><span>porque ninguém responde depois do expediente.</span></li>
+        <li class="surge"><svg class="ico"><use href="#i-chart"/></svg><b>Donos que querem números</b><span>e não aguentam mais planilha e caderno.</span></li>
+      </ul>
+      <p class="aviso-curto">Você não precisa entender de tecnologia. <b>A parte técnica é comigo.</b></p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section>
+    <div class="caixa sobre">
+      <div class="retrato surge">
+        <span class="ini">RB<b>.</b></span>
+        <span class="selo"><span class="ponto"></span> Fortaleza, CE · desde 2025</span>
+      </div>
+      <div class="texto surge">
+        <span class="rotulo">Quem faz</span>
+        <h2>Rodrigo <em>Buson</em></h2>
+        <p>Trabalho com marketing para lojas e vi o mesmo problema em todas: o cliente chama no WhatsApp e a venda depende de alguém estar ali, na hora certa, para responder.</p>
+        <p>Por isso passei a construir, junto com cada loja, uma atendente com IA, um CRM e uma gestão que conversam entre si. Eu acompanho de perto da primeira conversa até o sistema estar no ar, e continuo ajustando depois.</p>
+        <div class="numeros">
+          <div><b>24hrs</b><small>atendimento no ar</small></div>
+          <div><b>API</b><small>oficial da Meta</small></div>
+          <div><b>3.054</b><small>clientes organizados em 30 dias</small></div>
+          <div><b>1 painel</b><small>atendimento, CRM e gestão</small></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFERTA -->
+  <section id="como">
+    <div class="caixa">
+      <div class="cab-sec centro surge">
+        <span class="rotulo">Como contratar</span>
+        <h2>Feito <em>sob medida</em> para a sua loja.</h2>
+        <p>Cada loja vende de um jeito. Por isso o valor é combinado depois de entender a sua operação.</p>
+      </div>
+      <div class="planos">
+        <article class="plano destaque surge">
+          <span class="tag">Implantação</span>
+          <h3>Sistema completo</h3>
+          <p>Tudo configurado, testado e no ar no WhatsApp oficial da sua loja.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg> Atendente com IA com nome e jeito da sua marca</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Conexão com o WhatsApp oficial (API da Meta)</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Catálogo, preços, atacado e regras cadastrados</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> CRM com funil, clientes e recorrentes</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Pedidos, financeiro e comprovantes</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Acessos para a equipe, cada um com o que precisa</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Testes com você antes de atender cliente real</li>
+          </ul>
+          <div class="preco"><b>Sob consulta</b><small>Valor combinado com cada loja</small></div>
+          <a class="btn verde" href="https://wa.me/5585996984274?text=Oi%20Rodrigo%2C%20quero%20um%20or%C3%A7amento%20do%20sistema"><svg class="ico"><use href="#i-chat"/></svg> Quero um orçamento</a>
+        </article>
+        <article class="plano extra surge">
+          <span class="tag">Acompanhamento</span>
+          <h3>Evolução contínua</h3>
+          <p>O sistema aprende com as conversas reais e fica melhor a cada mês.</p>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg> Análise diária e relatório semanal</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Ajustes no atendimento a partir das conversas</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Sugestões de melhoria que você aprova</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Alarmes se algo sair do ar</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> Suporte direto comigo</li>
+          </ul>
+          <div class="preco"><b>Mensal</b><small>Condições combinadas na implantação</small></div>
+          <a class="btn lav" href="https://wa.me/5585996984274"><svg class="ico"><use href="#i-chat"/></svg> Tirar dúvidas</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section id="metodo" style="padding-top:20px">
+    <div class="caixa">
+      <div class="cab-sec surge">
+        <span class="rotulo">Método</span>
+        <h2>Do zero <em>ao ar.</em></h2>
+      </div>
+      <ol class="passos">
+        <li class="surge"><span class="n">ETAPA 01</span><svg class="ico"><use href="#i-ouvido"/></svg><b>Escuta</b><span>Entendo como sua loja vende, atende e o que mais trava hoje.</span></li>
+        <li class="surge"><span class="n">ETAPA 02</span><svg class="ico"><use href="#i-ajuste"/></svg><b>Configuração</b><span>Conecto o WhatsApp oficial e cadastro catálogo, preços e regras.</span></li>
+        <li class="surge"><span class="n">ETAPA 03</span><svg class="ico"><use href="#i-lupa"/></svg><b>Teste</b><span>Tudo é testado com você antes de falar com cliente de verdade.</span></li>
+        <li class="surge"><span class="n">ETAPA 04</span><svg class="ico"><use href="#i-zap"/></svg><b>Evolução</b><span>Ajusto o atendimento com base nas conversas reais.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section id="perguntas">
+    <div class="caixa estreita">
+      <div class="cab-sec centro surge">
+        <span class="rotulo">Perguntas</span>
+        <h2>Antes de <em>chamar.</em></h2>
+      </div>
+      <div class="faq surge">
+        <details><summary>Preciso entender de tecnologia?</summary><p>Não. Eu cuido da parte técnica. Você me conta como a loja funciona, aprova os testes e acompanha tudo pelo painel.</p></details>
+        <details><summary>É um robô de menu, com "digite 1, digite 2"?</summary><p>Não. É uma atendente com IA que entende o que o cliente escreve, responde com o jeito da sua loja e segue as regras que você define.</p></details>
+        <details><summary>A atendente pode inventar preço ou dar desconto?</summary><p>Não. Preço, Pix e regras ficam travados no sistema. Ela só oferece o que você cadastrou, e as sugestões de melhoria nunca mexem nisso.</p></details>
+        <details><summary>Usa o WhatsApp oficial?</summary><p>Sim. A conexão é pela API oficial da Meta (WhatsApp Business Platform), o caminho aprovado para atendimento automático.</p></details>
+        <details><summary>Tem custo da Meta?</summary><p>As conversas que o cliente começa são respondidas dentro da janela de 24hrs da Meta. Mensagens enviadas pela loja fora dessa janela usam modelos aprovados pela Meta, que podem ter custo cobrado por ela. Eu te explico tudo antes de ativar.</p></details>
+        <details><summary>E se um cliente quiser falar com uma pessoa?</summary><p>A atendente marca a conversa para a equipe com a próxima ação, e alguém da loja assume pelo painel.</p></details>
+        <details><summary>Minha equipe consegue usar?</summary><p>Sim. Cada pessoa tem o próprio acesso e vê só o que precisa. O vendedor vê o dia e os pedidos; o dono vê tudo.</p></details>
+        <details><summary>E os dados dos meus clientes?</summary><p>São tratados conforme a LGPD, não são vendidos nem usados para publicidade. Os detalhes estão na <a href="privacidade.html" style="color:var(--lav-forte)">política de privacidade</a>.</p></details>
+        <details><summary>Quanto custa?</summary><p>Depende do tamanho da loja e do que ela precisa. Me chame no WhatsApp, conte como vocês atendem hoje e eu te passo um orçamento.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" id="contato">
+    <div class="caixa">
+      <span class="rotulo" style="justify-content:center">Bora conversar?</span>
+      <h2>Pare de perder venda <em>no visto.</em></h2>
+      <p>Conte como sua loja atende hoje e eu te mostro o que dá para automatizar, com o sistema funcionando de verdade.</p>
+      <div class="botoes">
+        <a class="btn verde grande" href="https://wa.me/5585996984274?text=Oi%20Rodrigo%2C%20quero%20ver%20o%20sistema%20funcionando"><svg class="ico"><use href="#i-chat"/></svg> Falar no WhatsApp</a>
+      </div>
+      <div class="contatos">
+        <a href="https://wa.me/5585996984274"><svg class="ico"><use href="#i-chat"/></svg> (85) 99698-4274</a>
+        <a href="mailto:busonmkt@gmail.com"><svg class="ico"><use href="#i-mail"/></svg> busonmkt@gmail.com</a>
+        <a href="https://www.instagram.com/rodrigobuson/"><svg class="ico"><use href="#i-insta"/></svg> @rodrigobuson</a>
       </div>
     </div>
   </section>
@@ -160,5 +418,18 @@
     <span><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></span>
   </div>
 </footer>
+
+<div class="fixo"><a class="btn verde" href="https://wa.me/5585996984274"><svg class="ico"><use href="#i-chat"/></svg> Falar no WhatsApp</a></div>
+
+<script>
+  // aparecer ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.surge').forEach(el => io.observe(el));
+  // relógio contínuo
+  const r = document.getElementById('relogio');
+  const z = n => String(n).padStart(2, '0');
+  const tic = () => { const d = new Date(); r.textContent = z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds()); };
+  tic(); setInterval(tic, 1000);
+</script>
 </body>
 </html>
