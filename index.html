@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#050506">
 <meta property="og:title" content="Sua loja vende enquanto você dorme · Buson.">
 <meta property="og:description" content="Atendente com IA no WhatsApp oficial, CRM e gestão para lojas.">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <div class="fundo"><canvas aria-hidden="true"></canvas></div>
@@ -73,7 +73,7 @@
         <span class="chip">Fortaleza, CE</span>
       </div>
       <h1>Sua loja vende <em>enquanto</em> você <span class="marca-texto">dorme.</span></h1>
-      <p class="lead">Uma atendente com IA no WhatsApp oficial que conversa como alguém da loja, mostra os produtos, fecha o pedido e manda o Pix. E um painel que mostra cada cliente, cada venda e o que a equipe precisa fazer hoje.</p>
+      <p class="lead">Uma atendente com IA no WhatsApp oficial que atende, fecha o pedido e manda o Pix. E um sistema completo por trás: clientes, pedidos, financeiro, equipe e resultados num painel só.</p>
       <div class="botoes">
         <a class="btn verde grande" href="https://wa.me/5585996984274?text=Oi%20Rodrigo%2C%20quero%20ver%20o%20sistema%20funcionando"><svg class="ico"><use href="#i-chat"/></svg> Quero ver funcionando</a>
         <a class="btn linha grande" href="#sistema">O que vem no sistema <svg class="ico"><use href="#i-seta"/></svg></a>
@@ -87,8 +87,8 @@
 
       <div class="hero-arte">
         <canvas class="figura" aria-hidden="true"></canvas>
-        <div class="retrato-pontos" data-pontos="img/rodrigo-pontos.png" role="img" aria-label="Retrato de Rodrigo Buson feito de pontos luminosos">
-          <div class="janela"><i></i><i></i><i></i><span><span class="ponto"></span> Rodrigo Buson</span></div>
+        <div class="retrato-pontos" data-pontos="img/rodrigo-pontos.png?v=6" role="img" aria-label="Retrato de Rodrigo Buson feito de pontos luminosos">
+          <div class="janela"><i></i><i></i><i></i></div>
           <canvas></canvas>
         </div>
       </div>
@@ -208,43 +208,114 @@
     <span>Sua loja vende enquanto você dorme</span><span>Buson.</span><span>Sua loja vende enquanto você dorme</span><span>Buson.</span>
   </div></div>
 
-  <!-- MÓDULOS -->
+  <!-- SISTEMA -->
   <section id="sistema">
     <div class="caixa">
       <div class="cab-sec surge">
-        <span class="rotulo">O sistema</span>
-        <h2>Tudo que sua loja precisa, <em>num painel só.</em></h2>
-        <p>Feito sob medida para o jeito que a sua loja vende. Não é um robô de menu com botões: é uma atendente que entende o que o cliente escreve.</p>
+        <span class="rotulo">O sistema por dentro</span>
+        <h2>Sua empresa inteira <em>num painel só.</em></h2>
+        <p>A IA atende. O sistema organiza todo o resto. São 8 áreas e 31 funções: escolha uma e veja o que você vai ter na mão.</p>
       </div>
-      <div class="modulos">
-        <article class="modulo largo surge brilho">
-          <div class="topo-m"><span class="n">1</span><svg class="ico"><use href="#i-robo"/></svg></div>
-          <h3>Atendente com IA no WhatsApp</h3>
-          <p>Conversa como alguém da loja, com nome próprio e o tom da sua marca. Mostra até 4 fotos por resposta, confere estoque e numeração, explica atacado e envia o Pix.</p>
-          <div class="itens"><span>API oficial da Meta</span><span>24hrs</span><span>Regras de preço travadas</span><span>Não inventa desconto</span></div>
-        </article>
-        <article class="modulo largo surge brilho">
-          <div class="topo-m"><span class="n">2</span><svg class="ico"><use href="#i-users"/></svg></div>
-          <h3>CRM de clientes</h3>
-          <p>Todas as conversas num lugar só, com funil de vendas, ficha de cada cliente, clientes recorrentes e a próxima ação marcada pela própria atendente.</p>
-          <div class="itens"><span>Funil</span><span>Clientes</span><span>Recorrentes</span><span>"O que fazer" do dia</span></div>
-        </article>
-        <article class="modulo surge brilho">
-          <div class="topo-m"><span class="n">3</span><svg class="ico"><use href="#i-carteira"/></svg></div>
-          <h3>Pedidos e financeiro</h3>
-          <p>Fluxo de caixa, comprovantes com baixa automática, quem está devendo e vendas para recuperar.</p>
-        </article>
-        <article class="modulo surge brilho">
-          <div class="topo-m"><span class="n">4</span><svg class="ico"><use href="#i-chart"/></svg></div>
-          <h3>Agentes que trabalham sozinhos</h3>
-          <p>Análise diária às 7hrs, relatório semanal toda segunda e sugestões de melhoria que só valem depois que você aprova.</p>
-        </article>
-        <article class="modulo surge brilho">
-          <div class="topo-m"><span class="n">5</span><svg class="ico"><use href="#i-loja"/></svg></div>
-          <h3>Painel da equipe</h3>
-          <p>Cada pessoa vê o que precisa: o vendedor vê o dia e os pedidos, o dono vê tudo. Com avisos no WhatsApp.</p>
-        </article>
+      <div class="sistema surge">
+        <div class="janela"><i></i><i></i><i></i><span>Painel da sua empresa</span></div>
+        <div class="areas">
+        <button type="button" class="area" id="area-0" aria-expanded="true" aria-controls="tela-0"><svg class="ico"><use href="#i-relogio"/></svg><span>Hoje</span><i>3</i></button>
+        <div class="painel aberto" id="tela-0" role="region" aria-labelledby="area-0">
+          <h3>Hoje</h3>
+          <p>Abriu o sistema, já sabe o que fazer.</p>
+          <dl>
+            <div class="brilho"><dt>Resumo do dia</dt><dd>Quanto vendeu, quanto entrou no caixa e quem está conversando agora.</dd></div>
+            <div class="brilho"><dt>O que fazer</dt><dd>A lista de tarefas do dia, com o que é urgente primeiro.</dd></div>
+            <div class="brilho"><dt>Agenda</dt><dd>Quem você combinou de chamar de volta, e quando.</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="area" id="area-1" aria-expanded="false" aria-controls="tela-1"><svg class="ico"><use href="#i-chat"/></svg><span>Conversas</span><i>6</i></button>
+        <div class="painel" id="tela-1" role="region" aria-labelledby="area-1">
+          <h3>Conversas</h3>
+          <p>Todo o seu WhatsApp organizado, com histórico.</p>
+          <dl>
+            <div class="brilho"><dt>WhatsApp</dt><dd>Leia e responda por aqui. Assumiu a conversa? A IA pausa sozinha.</dd></div>
+            <div class="brilho"><dt>Clientes</dt><dd>A ficha de cada um, com conversas, pedidos e pagamentos.</dd></div>
+            <div class="brilho"><dt>Recorrentes</dt><dd>Quem já comprou mais de uma vez e merece atenção.</dd></div>
+            <div class="brilho"><dt>Follow-up</dt><dd>Quem parou de responder e está na hora de retomar.</dd></div>
+            <div class="brilho"><dt>Como os clientes estão</dt><dd>Quem está feliz, quem está irritado e o que mais pedem.</dd></div>
+            <div class="brilho"><dt>Atendimento</dt><dd>Quantos chamaram, quantos compraram e quanto tempo levou.</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="area" id="area-2" aria-expanded="false" aria-controls="tela-2"><svg class="ico"><use href="#i-caixa"/></svg><span>Pedidos</span><i>3</i></button>
+        <div class="painel" id="tela-2" role="region" aria-labelledby="area-2">
+          <h3>Pedidos</h3>
+          <p>Do orçamento à entrega, sem caderno.</p>
+          <dl>
+            <div class="brilho"><dt>Funil de vendas</dt><dd>Um quadro que mostra em que etapa cada cliente está.</dd></div>
+            <div class="brilho"><dt>Pedidos</dt><dd>Pedidos e encomendas separados por situação.</dd></div>
+            <div class="brilho"><dt>Produção e entrega</dt><dd>O que está sendo feito, o que está pronto e o que já saiu.</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="area" id="area-3" aria-expanded="false" aria-controls="tela-3"><svg class="ico"><use href="#i-carteira"/></svg><span>Financeiro</span><i>4</i></button>
+        <div class="painel" id="tela-3" role="region" aria-labelledby="area-3">
+          <h3>Financeiro</h3>
+          <p>Para onde vai e de onde vem cada real.</p>
+          <dl>
+            <div class="brilho"><dt>Fluxo de caixa</dt><dd>Entradas, saídas, saldo e contas a pagar, com tudo em planilha se quiser.</dd></div>
+            <div class="brilho"><dt>Comprovantes</dt><dd>A IA lê o Pix que o cliente mandou e sua equipe confere.</dd></div>
+            <div class="brilho"><dt>Cobrança</dt><dd>Quem ainda está devendo, e quanto.</dd></div>
+            <div class="brilho"><dt>Vendas para recuperar</dt><dd>Quem quase comprou, com botão para chamar de novo.</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="area" id="area-4" aria-expanded="false" aria-controls="tela-4"><svg class="ico"><use href="#i-loja"/></svg><span>Catálogo</span><i>3</i></button>
+        <div class="painel" id="tela-4" role="region" aria-labelledby="area-4">
+          <h3>Catálogo</h3>
+          <p>O que você vende, sempre atualizado.</p>
+          <dl>
+            <div class="brilho"><dt>Produtos e serviços</dt><dd>Preços, fotos e variações. É daqui que a IA tira as respostas.</dd></div>
+            <div class="brilho"><dt>Estoque</dt><dd>Quantidade por cor e tamanho, com entrada, saída e o que está em falta.</dd></div>
+            <div class="brilho"><dt>Etiquetas</dt><dd>Código de barras pronto para imprimir e usar com leitor.</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="area" id="area-5" aria-expanded="false" aria-controls="tela-5"><svg class="ico"><use href="#i-users"/></svg><span>Equipe</span><i>3</i></button>
+        <div class="painel" id="tela-5" role="region" aria-labelledby="area-5">
+          <h3>Equipe</h3>
+          <p>Cada um no seu lugar, sem bagunça.</p>
+          <dl>
+            <div class="brilho"><dt>Tarefas</dt><dd>Quem faz o quê, e o que já foi feito.</dd></div>
+            <div class="brilho"><dt>Acessos</dt><dd>O vendedor vê o que precisa. O dono vê tudo.</dd></div>
+            <div class="brilho"><dt>Avisos no WhatsApp</dt><dd>A equipe é avisada quando entra pedido ou alguém precisa de ajuda.</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="area" id="area-6" aria-expanded="false" aria-controls="tela-6"><svg class="ico"><use href="#i-chart"/></svg><span>Resultados</span><i>5</i></button>
+        <div class="painel" id="tela-6" role="region" aria-labelledby="area-6">
+          <h3>Resultados</h3>
+          <p>Chega de decidir no achismo.</p>
+          <dl>
+            <div class="brilho"><dt>Vendas e metas</dt><dd>Faturamento, ticket médio, meta e o que mais vende.</dd></div>
+            <div class="brilho"><dt>Anúncios</dt><dd>Quais campanhas trazem cliente de verdade.</dd></div>
+            <div class="brilho"><dt>Análise da IA</dt><dd>Um parecer diário: o que deu certo, o que se perdeu e por quê.</dd></div>
+            <div class="brilho"><dt>Relatório semanal</dt><dd>Toda segunda às 7hrs, pronto para ler.</dd></div>
+            <div class="brilho"><dt>Sugestões de melhoria</dt><dd>Ideias para atender melhor, que só valem se você aprovar.</dd></div>
+          </dl>
+        </div>
+        <button type="button" class="area" id="area-7" aria-expanded="false" aria-controls="tela-7"><svg class="ico"><use href="#i-ajuste"/></svg><span>Ajustes</span><i>4</i></button>
+        <div class="painel" id="tela-7" role="region" aria-labelledby="area-7">
+          <h3>Ajustes</h3>
+          <p>O sistema segue as suas regras.</p>
+          <dl>
+            <div class="brilho"><dt>Configurações</dt><dd>Dados da empresa, Pix, metas e formas de pagamento.</dd></div>
+            <div class="brilho"><dt>Horários</dt><dd>Quando você abre e fecha. A IA avisa o cliente.</dd></div>
+            <div class="brilho"><dt>Simulador</dt><dd>Converse com a atendente de teste, sem cliente real.</dd></div>
+            <div class="brilho"><dt>Gasto da IA</dt><dd>Quanto a IA está custando, com limite por dia e por mês.</dd></div>
+          </dl>
+        </div>
+        </div>
       </div>
+      <article class="atende surge brilho">
+        <svg class="ico"><use href="#i-robo"/></svg>
+        <div>
+          <h3>E quem atende é a sua atendente com IA</h3>
+          <p>Conversa como alguém da loja, com nome próprio e o tom da sua marca. Envia fotos, entende áudio, confere estoque e numeração, explica atacado, envia o Pix, chama a equipe quando preciso e muito mais.</p>
+        </div>
+      </article>
+      <p class="aviso-curto">Você não precisa de tudo isso. <b>A gente liga só o que faz sentido para você</b> e, se faltar algo do seu negócio, cria uma tela só para isso.</p>
     </div>
   </section>
 
@@ -326,24 +397,36 @@
   <!-- SOBRE -->
   <section>
     <div class="caixa sobre">
-      <div class="retrato surge" data-pontos="img/rodrigo-buson.jpg" data-modo="foto">
+      <div class="retrato surge">
         <img src="img/rodrigo-buson.jpg" width="880" height="1100" loading="lazy" alt="Rodrigo Buson, de óculos e camiseta branca, com a mão no queixo">
-        <canvas aria-hidden="true"></canvas>
         <span class="selo"><span class="ponto"></span> Fortaleza, CE</span>
       </div>
       <div class="texto surge">
         <span class="rotulo">Quem faz</span>
-        <h2>Rodrigo <em>Buson</em></h2>
+        <h2>Rodrigo <span class="sobrenome">Buson</span></h2>
         <p>Trabalho com marketing para empresas e prestadores de serviço há 4 anos e vi o mesmo problema em todas: o cliente chama no WhatsApp e a venda depende de alguém estar ali, na hora certa, para responder.</p>
         <p>E tem mais: na grande maioria das empresas não existe um lugar só para ver os dados e os resultados do negócio. Aí a decisão sai no achismo, e achismo custa caro.</p>
         <p>Por isso passei a construir, junto com cada empresa, uma atendente com IA, um CRM e uma gestão que conversam entre si. Eu acompanho de perto, da primeira conversa até o sistema estar no ar, e continuo ajustando depois.</p>
-        <div class="numeros">
-          <div><b>4 anos</b><small>de marketing para empresas</small></div>
-          <div><b>API</b><small>oficial da Meta</small></div>
-          <div><b>3.054</b><small>clientes organizados em 30 dias</small></div>
-          <div><b>1 painel</b><small>atendimento, CRM e gestão</small></div>
-        </div>
       </div>
+      <div class="numeros surge">
+        <div class="cheio-lav"><b>04 anos</b><small>de marketing digital</small></div>
+        <div><b>20+</b><small>marcas atendidas</small></div>
+        <div class="cheio-verde"><b>Desenvolvedor</b><small>de sistemas para empresas</small></div>
+        <div><b>Formado</b><small>em Gestão de Mídias Digitais</small></div>
+        <div><b>Formando</b><small>da Agência Koko, a 2ª mais engajada do Instagram (Zeeng 2025)</small></div>
+        <div><b>Futuro</b><small>Tech Social</small></div>
+      </div>
+      <article class="historia surge brilho">
+        <div>
+          <span class="rotulo">Minha história</span>
+          <h3>Do palco <em>para o digital.</em></h3>
+        </div>
+        <div>
+          <p>Saí do mercado do teatro decidido a crescer no digital e trouxe na mala o que eu já tinha de melhor: a criatividade. Foi ela o meu ponto de partida.</p>
+          <p>Meu primeiro contrato foi de <strong>R$600,00</strong>. Hoje são mais de 20 marcas atendidas, e a IA trabalha comigo todo dia: ela cuida do repetitivo, eu fico com as ideias, a estratégia e você.</p>
+          <p class="fecho">É essa mesma operação que eu monto na sua empresa.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -454,6 +537,6 @@
 
 <div class="fixo"><a class="btn verde" href="https://wa.me/5585996984274"><svg class="ico"><use href="#i-chat"/></svg> Falar no WhatsApp</a></div>
 
-<script src="efeitos.js?v=3"></script>
+<script src="efeitos.js?v=6"></script>
 </body>
 </html>

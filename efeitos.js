@@ -1,4 +1,4 @@
-// Efeitos de mouse do site: rastro nos retratos, figura de pixels, fundo que acende e brilho nos cartões.
+// Efeitos de mouse do site: rastro no retrato, figura de pixels, fundo que acende e brilho nos cartões.
 (() => {
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -6,7 +6,7 @@
 
   // Ajusta o canvas ao tamanho na tela (sem contar a inclinação do cartão)
   const medir = (cv) => {
-    const d = Math.min(devicePixelRatio || 1, 2);
+    const d = 2; // sempre em dobro, para os pontos saírem lisos
     cv.width = Math.round(cv.offsetWidth * d);
     cv.height = Math.round(cv.offsetHeight * d);
     return cv.width > 0;
@@ -15,28 +15,28 @@
   // Só anima enquanto o elemento está na tela
   const naTela = (el, aoMudar) => new IntersectionObserver((es) => aoMudar(es[es.length - 1].isIntersecting)).observe(el);
 
-  /* Retratos: cada ponto guarda um "calor" que o mouse aumenta e o tempo apaga */
+  /* Retrato: cada ponto guarda um "calor" que o mouse aumenta e o tempo apaga */
   function retrato(cartao) {
     const cv = cartao.querySelector('canvas');
     const ctx = cv.getContext('2d');
-    const sobreFoto = cartao.dataset.modo === 'foto';
-    const C = sobreFoto ? 88 : 112, L = sobreFoto ? 110 : 140;
+    const C = 84, L = 105;
     const luz = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
     for (let i = 0; i < ruido.length; i++) ruido[i] = Math.random();
     const base = document.createElement('canvas');
     let pronto = false, visivel = false, rodando = false, antes = 0, ultimo = null, tocadoEm = -1e9;
 
-    const lado = (v) => .24 + .6 * Math.pow(v, 1.15);
-    const ponto = (c, x, y, k, t) => { const s = k * t; c.fillRect((x + .5) * k - s / 2, (y + .5) * k - s / 2, s, s); };
+    // diâmetro do ponto: no máximo 82% da casa, para sempre sobrar espaço entre eles
+    const lado = (v) => .2 + .62 * v;
+    const ponto = (c, x, y, k, t) => { c.beginPath(); c.arc((x + .5) * k, (y + .5) * k, k * t / 2, 0, 7); c.fill(); };
 
     function montar() {
       if (!medir(cv)) return;
       base.width = cv.width; base.height = cv.height;
       const b = base.getContext('2d'), k = cv.width / C;
-      if (!sobreFoto) for (let y = 0; y < L; y++) for (let x = 0; x < C; x++) {
+      for (let y = 0; y < L; y++) for (let x = 0; x < C; x++) {
         const v = luz[y * C + x];
         if (v < 0) continue;
-        b.fillStyle = `rgb(${84 + 142 * v | 0},${58 + 156 * v | 0},${160 + 95 * v | 0})`;
+        b.fillStyle = `rgb(${112 + 124 * v | 0},${84 + 144 * v | 0},${200 + 55 * v | 0})`;
         ponto(b, x, y, k, lado(v));
       }
       desenhar();
@@ -54,7 +54,7 @@
         ctx.fillStyle = '#0d0d10';
         ctx.fillRect(x * k, y * k, k + .6, k + .6);
         ctx.fillStyle = q > .3 ? VERDE : '#b89cff';
-        ponto(ctx, x, y, k, Math.min(.95, lado(v) + .1 * q));
+        ponto(ctx, x, y, k, Math.min(.84, lado(v) + .08 * q));
       }
       ctx.globalAlpha = 1;
     }
@@ -127,7 +127,7 @@
     naTela(cartao, (v) => { visivel = v; if (v) ligar(); });
   }
 
-  /* Figura de pixels atrás do retrato: balão de conversa, raio e lua */
+  /* Figura de pixels acima do retrato: balão de conversa, raio e lua */
   function figura(cv) {
     const formas = [
       ['..#########..', '.###########.', '#############', '#############', '###..###..###', '###..###..###', '#############', '#############', '.###########.', '..#########..', '..####.......', '..###........', '..#..........'],
@@ -210,6 +210,21 @@
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', e.clientX - r.left + 'px');
     el.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
+
+  /* Sistema por dentro: uma área aberta por vez */
+  const botoes = [...document.querySelectorAll('.area')];
+  botoes.forEach((b) => b.addEventListener('click', () => {
+    const antes = b.getBoundingClientRect().top;
+    const sanfona = matchMedia('(max-width: 800px)').matches;
+    const fechar = sanfona && b.getAttribute('aria-expanded') === 'true';
+    botoes.forEach((o) => {
+      const abre = o === b && !fechar;
+      o.setAttribute('aria-expanded', abre);
+      document.getElementById(o.getAttribute('aria-controls')).classList.toggle('aberto', abre);
+    });
+    // no celular, segura o botão tocado no mesmo lugar da tela
+    if (sanfona) scrollBy({ top: b.getBoundingClientRect().top - antes, behavior: 'instant' });
   }));
 
   /* Seções que aparecem ao rolar */
