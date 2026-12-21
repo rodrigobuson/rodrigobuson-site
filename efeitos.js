@@ -1,4 +1,4 @@
-// Efeitos de mouse do site: rastro no retrato, figura de pontos, fundo que acende e brilho nos cartões.
+// Efeitos de mouse do site: mancha no retrato, figura de pontos, fundo que acende e brilho nos cartões.
 (() => {
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -15,74 +15,76 @@
   // Só anima enquanto o elemento está na tela
   const naTela = (el, aoMudar) => new IntersectionObserver((es) => aoMudar(es[es.length - 1].isIntersecting)).observe(el);
 
-  /* Retrato: cada ponto guarda um "calor" que o mouse aumenta e o tempo apaga */
+  /* Retrato: tinta em pontos sobre papel branco. O mouse abre uma mancha verde
+     com um anel de grãos em volta, que se desfaz quando ele sai. */
   function retrato(cartao) {
     const cv = cartao.querySelector('canvas');
     const ctx = cv.getContext('2d');
-    const C = 100, L = 125;
-    const luz = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
+    const C = 68, L = 85, MIOLO = 11, ANEL = 18;
+    const tinta = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
     for (let i = 0; i < ruido.length; i++) ruido[i] = Math.random();
     const base = document.createElement('canvas');
-    let pronto = false, visivel = false, rodando = false, antes = 0, ultimo = null;
+    let pronto = false, visivel = false, rodando = false, antes = 0, rato = null, passo = 0;
 
-    // diâmetro do ponto: no máximo 82% da casa, para sempre sobrar espaço entre eles
-    const lado = (v) => .56 + .26 * v;
-    // do violeta forte (sombra) ao lavanda claro (luz)
-    const tom = (v) => [[158, 88, 255], [208, 150, 255], [255, 248, 255]].map((_, n, t) => { const p = v < .5 ? 0 : 1, q = v * 2 - p; return t[p][n] + (t[p + 1][n] - t[p][n]) * q | 0; });
-    const ponto = (c, x, y, k, t) => { c.beginPath(); c.arc((x + .5) * k, (y + .5) * k, k * t / 2, 0, 7); c.fill(); };
+    // violeta claro em cima, profundo embaixo
+    const tom = (y) => { const p = y / L; return `rgb(${150 - 62 * p | 0},${84 - 62 * p | 0},${255 - 15 * p | 0})`; };
+    const sorte = (n) => { const s = Math.sin(n * 12.9898 + passo * 78.233) * 43758.5453; return s - Math.floor(s); };
 
     function montar() {
       if (!medir(cv)) return;
       base.width = cv.width; base.height = cv.height;
       const b = base.getContext('2d'), k = cv.width / C;
-      for (let y = 0; y < L; y++) for (let x = 0; x < C; x++) {
-        const v = luz[y * C + x];
-        if (v < 0) continue;
-        b.fillStyle = `rgb(${tom(v)})`;
-        ponto(b, x, y, k, lado(v));
+      for (let i = 0; i < tinta.length; i++) {
+        const r = k * .52 * tinta[i] ** .62;
+        if (r < k * .1) continue;
+        const x = i % C, y = i / C | 0;
+        b.fillStyle = tom(y);
+        b.beginPath(); b.arc((x + .5) * k, (y + .5) * k, r, 0, 7); b.fill();
       }
       desenhar();
     }
 
     function desenhar() {
-      const k = cv.width / C;
+      const k = cv.width / C, g = k / 3;
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.drawImage(base, 0, 0);
       for (let i = 0; i < calor.length; i++) {
         const q = calor[i];
-        if (q < .04 || luz[i] < 0) continue;
-        const x = i % C, y = i / C | 0, v = luz[i], a = Math.min(1, q * 1.6);
-        ctx.globalAlpha = a;
-        ctx.fillStyle = '#0d0d10';
-        ctx.fillRect(x * k, y * k, k + .6, k + .6);
-        ctx.fillStyle = q > .3 ? VERDE : '#b89cff';
-        ponto(ctx, x, y, k, Math.min(.88, lado(v) + .14 * q));
+        if (q < .05) continue;
+        const x = i % C, y = i / C | 0;
+        if (q > .5) { // miolo: ladrilho verde
+          ctx.fillStyle = '#7ccf00'; ctx.fillRect(x * k, y * k, k + .5, k + .5);
+          ctx.fillStyle = VERDE; ctx.fillRect(x * k + k * .09, y * k + k * .09, k * .82, k * .82);
+          continue;
+        }
+        if (ruido[i] > q * 2.6) continue;
+        // anel: o ponto se quebra em grãos
+        ctx.clearRect(x * k, y * k, k + .5, k + .5);
+        ctx.fillStyle = tom(y);
+        const cheio = .22 + .5 * tinta[i];
+        for (let n = 0; n < 9; n++) if (sorte(i * 9 + n) < cheio) ctx.fillRect((x * 3 + n % 3) * g, (y * 3 + (n / 3 | 0)) * g, g, g);
       }
-      ctx.globalAlpha = 1;
     }
 
-    function marcar(x, y) {
-      const de = ultimo || [x, y], raio = C * .1;
-      const n = Math.max(1, Math.ceil(Math.hypot(x - de[0], y - de[1]) / (raio * .4)));
-      for (let p = 1; p <= n; p++) {
-        const cx = de[0] + (x - de[0]) * p / n, cy = de[1] + (y - de[1]) * p / n;
-        for (let j = Math.max(0, cy - raio | 0); j <= Math.min(L - 1, cy + raio); j++)
-          for (let i = Math.max(0, cx - raio | 0); i <= Math.min(C - 1, cx + raio); i++) {
-            const id = j * C + i, f = 1 - Math.hypot(i - cx, j - cy) / raio;
-            if (f > ruido[id] * .45) calor[id] = Math.max(calor[id], .75 + .25 * ruido[id]);
-          }
-      }
-      ultimo = [x, y];
-      ligar();
+    function esquentar() {
+      const [cx, cy] = rato;
+      for (let y = Math.max(0, cy - ANEL | 0); y <= Math.min(L - 1, cy + ANEL); y++)
+        for (let x = Math.max(0, cx - ANEL | 0); x <= Math.min(C - 1, cx + ANEL); x++) {
+          const i = y * C + x, d = Math.hypot(x + .5 - cx, y + .5 - cy) + (ruido[i] - .5) * 2.4;
+          const q = d < MIOLO ? 1 : .5 * (1 - (d - MIOLO) / (ANEL - MIOLO));
+          if (q > calor[i]) calor[i] = q;
+        }
     }
 
     function quadro(agora) {
-      const dt = Math.min(.05, (agora - antes) / 1000); antes = agora;
-      let vivo = false;
+      const dt = Math.min(.5, (agora - antes) / 1000); antes = agora;
+      if (!calmo) passo = Math.floor(agora / 110) % 97;
+      let vivo = !!rato;
       for (let i = 0; i < calor.length; i++) if (calor[i] > 0) {
-        calor[i] = Math.max(0, calor[i] - dt * (.35 + .5 * ruido[i]));
+        calor[i] = Math.max(0, calor[i] - dt * (.6 + 1.1 * ruido[i]));
         vivo = true;
       }
+      if (rato) esquentar();
       desenhar();
       if (vivo && visivel) requestAnimationFrame(quadro); else rodando = false;
     }
@@ -91,12 +93,13 @@
       rodando = true; antes = performance.now(); requestAnimationFrame(quadro);
     }
 
-    cartao.addEventListener('pointermove', (e) => {
-      if (!pronto) return;
-      // offsetX já desconta a inclinação do cartão
-      if (e.target === cv) marcar(e.offsetX / cv.offsetWidth * C, e.offsetY / cv.offsetHeight * L);
+    // só o mouse liga o efeito: toque e rolagem no celular não contam
+    cv.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      rato = [e.offsetX / cv.offsetWidth * C, e.offsetY / cv.offsetHeight * L]; // offsetX já desconta a inclinação
+      ligar();
     });
-    cartao.addEventListener('pointerleave', () => { ultimo = null; });
+    cv.addEventListener('pointerleave', () => { rato = null; });
 
     const img = new Image();
     img.onload = () => {
@@ -104,13 +107,12 @@
       const c = t.getContext('2d', { willReadFrequently: true });
       c.drawImage(img, 0, 0, C, L);
       const px = c.getImageData(0, 0, C, L).data;
-      for (let i = 0; i < luz.length; i++)
-        luz[i] = px[i * 4 + 3] < 128 ? -1 : ((px[i * 4] * .3 + px[i * 4 + 1] * .59 + px[i * 4 + 2] * .11) / 255) ** .8;
+      for (let i = 0; i < tinta.length; i++) tinta[i] = px[i * 4 + 3] < 128 ? 0 : Math.max(.1, 1 - px[i * 4] / 255); // luz forte ainda deixa um pontinho
       pronto = true; montar();
       new ResizeObserver(montar).observe(cv);
     };
     img.src = cartao.dataset.pontos;
-    naTela(cartao, (v) => { visivel = v; if (v) ligar(); });
+    naTela(cartao, (v) => { visivel = v; if (!v) rato = null; else ligar(); });
   }
 
   /* Figura de pontos acima do retrato: balão de conversa, raio e lua */
