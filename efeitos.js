@@ -21,7 +21,7 @@
   function retrato(cartao) {
     const cv = cartao.querySelector('canvas');
     const ctx = cv.getContext('2d');
-    const C = 110, L = 138, MIOLO = 10, ANEL = 21.5;
+    const C = 132, L = 165, MIOLO = 12, ANEL = 26;
     const luz = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
     for (let i = 0; i < ruido.length; i++) ruido[i] = Math.random();
     const base = document.createElement('canvas');
@@ -39,7 +39,7 @@
     };
 
     function montar() {
-      cv.width = C * 6; cv.height = L * 6; // múltiplo exato da grade: pontos sempre nítidos
+      cv.width = C * 5; cv.height = L * 5; // múltiplo exato da grade: pontos sempre nítidos
       base.width = cv.width; base.height = cv.height;
       const b = base.getContext('2d'), k = cv.width / C;
       for (let i = 0; i < luz.length; i++) {
@@ -65,7 +65,7 @@
       const [cx, cy] = rato;
       for (let y = Math.max(0, cy - ANEL | 0); y <= Math.min(L - 1, cy + ANEL); y++)
         for (let x = Math.max(0, cx - ANEL | 0); x <= Math.min(C - 1, cx + ANEL); x++) {
-          const i = y * C + x, d = Math.hypot(x + .5 - cx, y + .5 - cy) + (ruido[i] - .5) * 4.8;
+          const i = y * C + x, d = Math.hypot(x + .5 - cx, y + .5 - cy) + (ruido[i] - .5) * 5.8;
           const q = d < MIOLO ? 1 : .5 * (1 - (d - MIOLO) / (ANEL - MIOLO));
           if (q > calor[i]) calor[i] = q;
         }
