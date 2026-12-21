@@ -77,7 +77,7 @@ p, .publico span, .passos span, .horas span { text-wrap: pretty; }
 .hero { padding: 70px 0 60px; }
 .hero-grade { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
 
-/* retrato em pontos + figura de pixels */
+/* retrato em pontos + figura de pontos */
 .hero-arte { width: 100%; max-width: 410px; margin-left: auto; }
 .figura { display: block; width: 42%; aspect-ratio: 1; margin: 0 0 2px auto; }
 .hero-arte .retrato-pontos { width: 72%; }
@@ -284,17 +284,16 @@ h2 { margin: 16px 0 0; font-size: clamp(36px, 5.6vw, 68px); font-weight: 900; le
 .caso .stat small { color: var(--cinza); font-size: 13px; }
 
 /* para quem */
-.publico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.publico li { padding: 24px; border-radius: 20px; border: 1px solid var(--borda); background: rgba(13,13,16,.8); }
-.publico .largo { grid-column: span 2; border-color: rgba(184,255,60,.28); }
+.publico { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; }
+.publico li { grid-column: span 2; padding: 22px 20px; border-radius: 20px; border: 1px solid var(--borda); background: rgba(13,13,16,.8); }
+.publico .largo { grid-column: span 5; border-color: rgba(184,255,60,.28); }
 .publico b { display: block; font-size: 18px; line-height: 1.25; margin-bottom: 6px; letter-spacing: -.02em; }
 .publico span { display: block; color: var(--suave); font-size: 15px; }
 .publico .ico { color: var(--lav); margin-bottom: 16px; width: 26px; height: 26px; }
 .publico .largo .ico { color: var(--verde); }
-@media (max-width: 960px) { .publico { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 960px) { .publico { grid-template-columns: 1fr 1fr; } .publico li, .publico .largo { grid-column: auto; } }
 @media (max-width: 560px) {
   .publico { grid-template-columns: 1fr; gap: 10px; }
-  .publico .largo { grid-column: auto; }
   .publico li { display: flex; gap: 16px; padding: 18px; }
   .publico .ico { margin: 2px 0 0; }
 }
@@ -326,7 +325,7 @@ h2 { margin: 16px 0 0; font-size: clamp(36px, 5.6vw, 68px); font-weight: 900; le
 .sobre > .texto p { color: var(--suave); font-size: 17px; }
 .sobrenome { color: var(--lav-forte); }
 .numeros { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.numeros div { min-height: 142px; padding: 22px 24px; border-radius: 22px; border: 1px solid var(--borda); background: var(--carvao); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.numeros div { min-height: 104px; padding: 22px 24px; border-radius: 22px; border: 1px solid var(--borda); background: var(--carvao); display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
 .numeros b { font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -.045em; line-height: 1; }
 .numeros small { color: var(--suave); font-size: 15px; line-height: 1.35; text-wrap: balance; }
 .numeros .cheio-lav { background: var(--lav); border-color: var(--lav); color: var(--preto); }
@@ -347,7 +346,7 @@ h2 { margin: 16px 0 0; font-size: clamp(36px, 5.6vw, 68px); font-weight: 900; le
   .historia { grid-template-columns: 1fr; gap: 20px; padding: 28px 24px; }
 }
 @media (max-width: 560px) {
-  .numeros div { min-height: 128px; padding: 18px 16px; }
+  .numeros div { min-height: 104px; padding: 18px 16px; }
   .numeros b { font-size: 21px; }
   .numeros small { font-size: 14px; }
   .atende { flex-direction: column; gap: 12px; padding: 24px 20px; }
