@@ -21,26 +21,25 @@
   function retrato(cartao) {
     const cv = cartao.querySelector('canvas');
     const ctx = cv.getContext('2d');
-    const C = 132, L = 165, MIOLO = 12, ANEL = 26;
+    const C = 110, L = 138, MIOLO = 10, ANEL = 21.5;
     const luz = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
     for (let i = 0; i < ruido.length; i++) ruido[i] = Math.random();
     const base = document.createElement('canvas');
     let pronto = false, visivel = false, rodando = false, antes = 0, rato = null, passo = 0;
 
     // da sombra à luz, em roxo e em verde: a mesma escala mantém o rosto legível nas duas cores
-    const ROXO = [[34, 16, 84], [104, 52, 214], [158, 104, 255], [212, 180, 255], [255, 252, 255]];
-    const VERDES = [[16, 46, 0], [56, 140, 0], [112, 220, 0], [168, 255, 20], [222, 255, 110]];
+    const ROXO = [[112, 52, 245], [146, 78, 255], [178, 116, 255], [214, 170, 255], [255, 250, 255]];
+    const VERDES = [[52, 130, 0], [84, 184, 0], [124, 232, 0], [172, 255, 20], [222, 255, 110]];
     const tom = (t, v) => { const p = Math.min(3, v * 4 | 0), q = v * 4 - p; return t[p].map((c, n) => c + (t[p + 1][n] - c) * q); };
     const sorte = (n) => { const s = Math.sin(n * 12.9898 + passo * 78.233) * 43758.5453; return s - Math.floor(s); };
     const ponto = (c, i, k, cor) => {
       c.fillStyle = `rgb(${cor.map(Math.round)})`;
-      // fundo suave na cor do ponto: fecha os vãos e deixa a imagem com nitidez de foto
-      c.globalAlpha = .5; c.fillRect((i % C) * k, (i / C | 0) * k, k, k); c.globalAlpha = 1;
-      c.beginPath(); c.arc((i % C + .5) * k, ((i / C | 0) + .5) * k, k * (.34 + .13 * luz[i]), 0, 7); c.fill();
+      // na luz os pontos crescem até quase encostar; na sombra ficam pequenos e soltos
+      c.beginPath(); c.arc((i % C + .5) * k, ((i / C | 0) + .5) * k, k * (.22 + .29 * luz[i]), 0, 7); c.fill();
     };
 
     function montar() {
-      cv.width = C * 5; cv.height = L * 5; // múltiplo exato da grade: pontos sempre nítidos
+      cv.width = C * 6; cv.height = L * 6; // múltiplo exato da grade: pontos sempre nítidos
       base.width = cv.width; base.height = cv.height;
       const b = base.getContext('2d'), k = cv.width / C;
       for (let i = 0; i < luz.length; i++) {
@@ -66,7 +65,7 @@
       const [cx, cy] = rato;
       for (let y = Math.max(0, cy - ANEL | 0); y <= Math.min(L - 1, cy + ANEL); y++)
         for (let x = Math.max(0, cx - ANEL | 0); x <= Math.min(C - 1, cx + ANEL); x++) {
-          const i = y * C + x, d = Math.hypot(x + .5 - cx, y + .5 - cy) + (ruido[i] - .5) * 5.6;
+          const i = y * C + x, d = Math.hypot(x + .5 - cx, y + .5 - cy) + (ruido[i] - .5) * 4.8;
           const q = d < MIOLO ? 1 : .5 * (1 - (d - MIOLO) / (ANEL - MIOLO));
           if (q > calor[i]) calor[i] = q;
         }
