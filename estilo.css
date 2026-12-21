@@ -301,6 +301,17 @@ h2 { margin: 16px 0 0; font-size: clamp(36px, 5.6vw, 68px); font-weight: 900; le
 .aviso-curto { text-align: center; text-wrap: balance; margin-top: 30px; color: var(--suave); }
 .aviso-curto b { color: var(--verde); }
 
+/* futuro */
+.futuro { margin: 20px 0; text-align: center; color: var(--preto); background-color: var(--lav);
+  background-image: linear-gradient(rgba(5,5,6,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(5,5,6,.07) 1px, transparent 1px); background-size: 32px 32px; background-position: center; }
+.futuro h2 { margin: 0 auto 26px; max-width: 900px; }
+.futuro .grifo { white-space: nowrap; background: linear-gradient(var(--verde), var(--verde)) 0 94% / 100% .13em no-repeat; }
+.futuro p { max-width: 660px; margin: 0 auto 16px; font-size: 19px; font-weight: 500; text-wrap: pretty; }
+.futuro .fecho { font-weight: 800; margin-bottom: 32px; text-wrap: balance; }
+.btn.escuro { background: var(--preto); color: var(--texto); }
+.btn.escuro .ico { color: var(--verde); }
+@media (max-width: 560px) { .futuro h2 { font-size: 34px; } .futuro p { font-size: 17px; } }
+
 /* sobre */
 .sobre { display: grid; grid-template-columns: 340px 1fr; gap: 40px 50px; align-items: center; }
 @media (max-width: 860px) { .sobre { grid-template-columns: 1fr; } }
