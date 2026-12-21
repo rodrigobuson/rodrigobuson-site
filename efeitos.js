@@ -16,19 +16,21 @@
   const naTela = (el, aoMudar) => new IntersectionObserver((es) => aoMudar(es[es.length - 1].isIntersecting)).observe(el);
 
   /* Retrato: luz em pontos sobre fundo preto. O mouse só troca a cor
-     dos pontos por perto (roxo vira verde); tamanho e lugar não mudam. */
+     dos pontos por perto (roxo vira verde); tamanho e lugar não mudam. Na borda,
+     pontos soltos piscam entre as duas cores, como se a mancha se desfizesse. */
   function retrato(cartao) {
     const cv = cartao.querySelector('canvas');
     const ctx = cv.getContext('2d');
-    const C = 92, L = 115, MIOLO = 10.4, ANEL = 17;
+    const C = 92, L = 115, MIOLO = 8.5, ANEL = 18;
     const luz = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
     for (let i = 0; i < ruido.length; i++) ruido[i] = Math.random();
     const base = document.createElement('canvas');
-    let pronto = false, visivel = false, rodando = false, antes = 0, rato = null;
+    let pronto = false, visivel = false, rodando = false, antes = 0, rato = null, passo = 0;
 
     // da sombra à luz, em roxo e em verde: a mesma escala mantém o rosto legível nas duas cores
-    const ROXO = [[146, 78, 255], [202, 146, 255], [255, 250, 255]], VERDES = [[104, 178, 0], [184, 255, 60], [232, 255, 160]];
+    const ROXO = [[146, 78, 255], [202, 146, 255], [255, 250, 255]], VERDES = [[84, 196, 0], [140, 255, 0], [206, 255, 60]];
     const tom = (t, v) => { const p = v < .5 ? 0 : 1, q = v * 2 - p; return t[p].map((c, n) => c + (t[p + 1][n] - c) * q); };
+    const sorte = (n) => { const s = Math.sin(n * 12.9898 + passo * 78.233) * 43758.5453; return s - Math.floor(s); };
     const ponto = (c, i, k, cor) => {
       c.fillStyle = `rgb(${cor.map(Math.round)})`;
       c.beginPath(); c.arc((i % C + .5) * k, ((i / C | 0) + .5) * k, k * (.29 + .17 * luz[i]), 0, 7); c.fill();
@@ -49,10 +51,11 @@
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.drawImage(base, 0, 0);
       for (let i = 0; i < calor.length; i++) {
-        if (calor[i] < .02 || luz[i] < 0) continue;
-        const q = Math.min(1, calor[i] * 1.6), de = tom(ROXO, luz[i]), para = tom(VERDES, luz[i]);
+        const q = calor[i];
+        // miolo (q > .5) todo verde; daí para fora, cada ponto tem cada vez menos chance de estar verde
+        if (q < .02 || luz[i] < 0 || (q <= .5 && sorte(i) > q * 1.7)) continue;
         ctx.clearRect((i % C) * k, (i / C | 0) * k, k, k);
-        ponto(ctx, i, k, de.map((c, n) => c + (para[n] - c) * q));
+        ponto(ctx, i, k, tom(VERDES, luz[i]));
       }
     }
 
@@ -60,7 +63,7 @@
       const [cx, cy] = rato;
       for (let y = Math.max(0, cy - ANEL | 0); y <= Math.min(L - 1, cy + ANEL); y++)
         for (let x = Math.max(0, cx - ANEL | 0); x <= Math.min(C - 1, cx + ANEL); x++) {
-          const i = y * C + x, d = Math.hypot(x + .5 - cx, y + .5 - cy) + (ruido[i] - .5) * 2.4;
+          const i = y * C + x, d = Math.hypot(x + .5 - cx, y + .5 - cy) + (ruido[i] - .5) * 4;
           const q = d < MIOLO ? 1 : .5 * (1 - (d - MIOLO) / (ANEL - MIOLO));
           if (q > calor[i]) calor[i] = q;
         }
@@ -68,6 +71,7 @@
 
     function quadro(agora) {
       const dt = Math.min(.5, (agora - antes) / 1000); antes = agora;
+      if (!calmo) passo = Math.floor(agora / 120) % 97;
       let vivo = !!rato;
       for (let i = 0; i < calor.length; i++) if (calor[i] > 0) {
         calor[i] = Math.max(0, calor[i] - dt * (.6 + 1.1 * ruido[i]));
