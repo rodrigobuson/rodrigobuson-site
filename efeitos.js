@@ -15,30 +15,30 @@
   // Só anima enquanto o elemento está na tela
   const naTela = (el, aoMudar) => new IntersectionObserver((es) => aoMudar(es[es.length - 1].isIntersecting)).observe(el);
 
-  /* Retrato: tinta em pontos sobre papel branco. O mouse abre uma mancha verde
+  /* Retrato: luz em pontos sobre fundo preto. O mouse abre uma mancha verde
      com um anel de grãos em volta, que se desfaz quando ele sai. */
   function retrato(cartao) {
     const cv = cartao.querySelector('canvas');
     const ctx = cv.getContext('2d');
-    const C = 68, L = 85, MIOLO = 11, ANEL = 18;
-    const tinta = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
+    const C = 92, L = 115, MIOLO = 10.4, ANEL = 17;
+    const luz = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
     for (let i = 0; i < ruido.length; i++) ruido[i] = Math.random();
     const base = document.createElement('canvas');
     let pronto = false, visivel = false, rodando = false, antes = 0, rato = null, passo = 0;
 
-    // violeta claro em cima, profundo embaixo
-    const tom = (y) => { const p = y / L; return `rgb(${150 - 62 * p | 0},${84 - 62 * p | 0},${255 - 15 * p | 0})`; };
+    // do violeta (sombra) ao lavanda quase branco (luz)
+    const tom = (v) => [[146, 78, 255], [202, 146, 255], [255, 250, 255]].map((_, n, t) => { const p = v < .5 ? 0 : 1, q = v * 2 - p; return t[p][n] + (t[p + 1][n] - t[p][n]) * q | 0; });
     const sorte = (n) => { const s = Math.sin(n * 12.9898 + passo * 78.233) * 43758.5453; return s - Math.floor(s); };
 
     function montar() {
       if (!medir(cv)) return;
       base.width = cv.width; base.height = cv.height;
       const b = base.getContext('2d'), k = cv.width / C;
-      for (let i = 0; i < tinta.length; i++) {
-        const r = k * .52 * tinta[i] ** .62;
-        if (r < k * .1) continue;
+      for (let i = 0; i < luz.length; i++) {
+        if (luz[i] < 0) continue;
+        const r = k * (.29 + .17 * luz[i]);
         const x = i % C, y = i / C | 0;
-        b.fillStyle = tom(y);
+        b.fillStyle = `rgb(${tom(luz[i])})`;
         b.beginPath(); b.arc((x + .5) * k, (y + .5) * k, r, 0, 7); b.fill();
       }
       desenhar();
@@ -53,15 +53,15 @@
         if (q < .05) continue;
         const x = i % C, y = i / C | 0;
         if (q > .5) { // miolo: ladrilho verde
-          ctx.fillStyle = '#7ccf00'; ctx.fillRect(x * k, y * k, k + .5, k + .5);
+          ctx.fillStyle = '#4f8200'; ctx.fillRect(x * k, y * k, k + .5, k + .5);
           ctx.fillStyle = VERDE; ctx.fillRect(x * k + k * .09, y * k + k * .09, k * .82, k * .82);
           continue;
         }
         if (ruido[i] > q * 2.6) continue;
         // anel: o ponto se quebra em grãos
         ctx.clearRect(x * k, y * k, k + .5, k + .5);
-        ctx.fillStyle = tom(y);
-        const cheio = .22 + .5 * tinta[i];
+        ctx.fillStyle = `rgb(${tom(Math.max(.25, luz[i]))})`;
+        const cheio = .2 + .45 * Math.max(0, luz[i]);
         for (let n = 0; n < 9; n++) if (sorte(i * 9 + n) < cheio) ctx.fillRect((x * 3 + n % 3) * g, (y * 3 + (n / 3 | 0)) * g, g, g);
       }
     }
@@ -107,7 +107,7 @@
       const c = t.getContext('2d', { willReadFrequently: true });
       c.drawImage(img, 0, 0, C, L);
       const px = c.getImageData(0, 0, C, L).data;
-      for (let i = 0; i < tinta.length; i++) tinta[i] = px[i * 4 + 3] < 128 ? 0 : Math.max(.1, 1 - px[i * 4] / 255); // luz forte ainda deixa um pontinho
+      for (let i = 0; i < luz.length; i++) luz[i] = px[i * 4 + 3] < 128 ? -1 : px[i * 4] / 255;
       pronto = true; montar();
       new ResizeObserver(montar).observe(cv);
     };
