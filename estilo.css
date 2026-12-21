@@ -301,8 +301,16 @@ h2 { margin: 16px 0 0; font-size: clamp(36px, 5.6vw, 68px); font-weight: 900; le
 .aviso-curto b { color: var(--verde); }
 
 /* futuro */
-.futuro { margin: 20px 0; text-align: center; color: var(--preto); background-color: var(--lav);
-  background-image: linear-gradient(rgba(5,5,6,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(5,5,6,.07) 1px, transparent 1px); background-size: 32px 32px; background-position: center; }
+.futuro { position: relative; overflow: hidden; margin: 20px 0; text-align: center; color: var(--preto); background: var(--lav); }
+.futuro .caixa { position: relative; }
+/* ruído: a camada salta de lugar a cada 0,4s (8 posições em 3,2s) */
+.futuro::before { content: ""; position: absolute; inset: -256px; pointer-events: none; opacity: .5;
+  background: url("img/ruido.png"); will-change: transform; animation: ruido 3.2s step-end infinite; }
+@keyframes ruido {
+  0% { transform: translate(0, 0); } 12.5% { transform: translate(-97px, 61px); } 25% { transform: translate(143px, -118px); } 37.5% { transform: translate(-176px, -83px); }
+  50% { transform: translate(68px, 171px); } 62.5% { transform: translate(-39px, -199px); } 75% { transform: translate(201px, 37px); } 87.5% { transform: translate(-128px, 134px); }
+}
+@media (prefers-reduced-motion: reduce) { .futuro::before { animation: none; } }
 .futuro h2 { margin: 0 auto 26px; max-width: 900px; }
 .futuro .grifo { white-space: nowrap; background: linear-gradient(var(--verde), var(--verde)) 0 94% / 100% .13em no-repeat; }
 .futuro p { max-width: 660px; margin: 0 auto 16px; font-size: 19px; font-weight: 500; text-wrap: pretty; }
@@ -323,8 +331,8 @@ h2 { margin: 16px 0 0; font-size: clamp(36px, 5.6vw, 68px); font-weight: 900; le
 }
 .retrato .selo { position: absolute; bottom: 16px; left: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 10px 12px; border-radius: 12px; background: rgba(5,5,6,.78); border: 1px solid var(--borda); backdrop-filter: blur(10px); color: var(--texto); display: flex; gap: 8px; align-items: center; }
 .sobre > .texto p { color: var(--suave); font-size: 17px; }
-/* a fonte de destaque só existe fina: o contorno da mesma cor dá o peso do "Rodrigo" */
-.sobrenome { display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.14em; line-height: .8; letter-spacing: .05em; margin-left: .04em; color: var(--lav-forte); -webkit-text-stroke: .082em currentColor; stroke-linejoin: round; paint-order: stroke fill; }
+/* a fonte de destaque só existe fina: o contorno da mesma cor encorpa um pouco */
+.sobrenome { display: inline-block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.14em; line-height: .8; letter-spacing: .01em; margin-left: .02em; color: var(--lav-forte); -webkit-text-stroke: .026em currentColor; stroke-linejoin: round; paint-order: stroke fill; }
 .numeros { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .numeros div { min-height: 104px; padding: 22px 24px; border-radius: 22px; border: 1px solid var(--borda); background: var(--carvao); display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
 .numeros b { font-size: clamp(24px, 3vw, 34px); font-weight: 900; letter-spacing: -.045em; line-height: 1; }
