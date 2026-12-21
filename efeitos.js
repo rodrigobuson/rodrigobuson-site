@@ -15,8 +15,8 @@
   // Só anima enquanto o elemento está na tela
   const naTela = (el, aoMudar) => new IntersectionObserver((es) => aoMudar(es[es.length - 1].isIntersecting)).observe(el);
 
-  /* Retrato: luz em pontos sobre fundo preto. O mouse abre uma mancha verde
-     com um anel de grãos em volta, que se desfaz quando ele sai. */
+  /* Retrato: luz em pontos sobre fundo preto. O mouse só troca a cor
+     dos pontos por perto (roxo vira verde); tamanho e lugar não mudam. */
   function retrato(cartao) {
     const cv = cartao.querySelector('canvas');
     const ctx = cv.getContext('2d');
@@ -24,45 +24,35 @@
     const luz = new Float32Array(C * L), calor = new Float32Array(C * L), ruido = new Float32Array(C * L);
     for (let i = 0; i < ruido.length; i++) ruido[i] = Math.random();
     const base = document.createElement('canvas');
-    let pronto = false, visivel = false, rodando = false, antes = 0, rato = null, passo = 0;
+    let pronto = false, visivel = false, rodando = false, antes = 0, rato = null;
 
-    // do violeta (sombra) ao lavanda quase branco (luz)
-    const tom = (v) => [[146, 78, 255], [202, 146, 255], [255, 250, 255]].map((_, n, t) => { const p = v < .5 ? 0 : 1, q = v * 2 - p; return t[p][n] + (t[p + 1][n] - t[p][n]) * q | 0; });
-    const sorte = (n) => { const s = Math.sin(n * 12.9898 + passo * 78.233) * 43758.5453; return s - Math.floor(s); };
+    // da sombra à luz, em roxo e em verde: a mesma escala mantém o rosto legível nas duas cores
+    const ROXO = [[146, 78, 255], [202, 146, 255], [255, 250, 255]], VERDES = [[104, 178, 0], [184, 255, 60], [232, 255, 160]];
+    const tom = (t, v) => { const p = v < .5 ? 0 : 1, q = v * 2 - p; return t[p].map((c, n) => c + (t[p + 1][n] - c) * q); };
+    const ponto = (c, i, k, cor) => {
+      c.fillStyle = `rgb(${cor.map(Math.round)})`;
+      c.beginPath(); c.arc((i % C + .5) * k, ((i / C | 0) + .5) * k, k * (.29 + .17 * luz[i]), 0, 7); c.fill();
+    };
 
     function montar() {
       if (!medir(cv)) return;
       base.width = cv.width; base.height = cv.height;
       const b = base.getContext('2d'), k = cv.width / C;
       for (let i = 0; i < luz.length; i++) {
-        if (luz[i] < 0) continue;
-        const r = k * (.29 + .17 * luz[i]);
-        const x = i % C, y = i / C | 0;
-        b.fillStyle = `rgb(${tom(luz[i])})`;
-        b.beginPath(); b.arc((x + .5) * k, (y + .5) * k, r, 0, 7); b.fill();
+        if (luz[i] >= 0) ponto(b, i, k, tom(ROXO, luz[i]));
       }
       desenhar();
     }
 
     function desenhar() {
-      const k = cv.width / C, g = k / 3;
+      const k = cv.width / C;
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.drawImage(base, 0, 0);
       for (let i = 0; i < calor.length; i++) {
-        const q = calor[i];
-        if (q < .05) continue;
-        const x = i % C, y = i / C | 0;
-        if (q > .5) { // miolo: ladrilho verde
-          ctx.fillStyle = '#4f8200'; ctx.fillRect(x * k, y * k, k + .5, k + .5);
-          ctx.fillStyle = VERDE; ctx.fillRect(x * k + k * .09, y * k + k * .09, k * .82, k * .82);
-          continue;
-        }
-        if (ruido[i] > q * 2.6) continue;
-        // anel: o ponto se quebra em grãos
-        ctx.clearRect(x * k, y * k, k + .5, k + .5);
-        ctx.fillStyle = `rgb(${tom(Math.max(.25, luz[i]))})`;
-        const cheio = .2 + .45 * Math.max(0, luz[i]);
-        for (let n = 0; n < 9; n++) if (sorte(i * 9 + n) < cheio) ctx.fillRect((x * 3 + n % 3) * g, (y * 3 + (n / 3 | 0)) * g, g, g);
+        if (calor[i] < .02 || luz[i] < 0) continue;
+        const q = Math.min(1, calor[i] * 1.6), de = tom(ROXO, luz[i]), para = tom(VERDES, luz[i]);
+        ctx.clearRect((i % C) * k, (i / C | 0) * k, k, k);
+        ponto(ctx, i, k, de.map((c, n) => c + (para[n] - c) * q));
       }
     }
 
@@ -78,7 +68,6 @@
 
     function quadro(agora) {
       const dt = Math.min(.5, (agora - antes) / 1000); antes = agora;
-      if (!calmo) passo = Math.floor(agora / 110) % 97;
       let vivo = !!rato;
       for (let i = 0; i < calor.length; i++) if (calor[i] > 0) {
         calor[i] = Math.max(0, calor[i] - dt * (.6 + 1.1 * ruido[i]));
