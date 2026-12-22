@@ -256,7 +256,7 @@ h2 { margin: 16px 0 0; font-size: clamp(36px, 5.6vw, 68px); font-weight: 900; le
 
 /* um dia */
 .dia { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
-@media (max-width: 900px) { .dia { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .dia { grid-template-columns: 1fr; gap: 34px; } .dia .relogio { position: static; } }
 .relogio { position: sticky; top: 100px; padding: 34px; border-radius: var(--raio); border: 1px solid rgba(184,156,255,.3); background: linear-gradient(160deg, rgba(184,156,255,.12), var(--carvao) 70%); }
 .relogio .digitos { font-family: var(--mono); font-weight: 700; font-size: clamp(48px, 7vw, 76px); letter-spacing: -.02em; line-height: 1; color: var(--lav-forte); text-shadow: 0 0 30px rgba(184,156,255,.45); }
 .relogio p { color: var(--suave); margin: 16px 0 0; }
