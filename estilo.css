@@ -77,15 +77,15 @@ p, .publico span, .passos span, .horas span { text-wrap: pretty; }
 .hero { padding: 36px 0 60px; }
 .hero-grade { display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center; }
 
-/* retrato em pontos + figura de pontos */
+/* filme neon + figura de pontos */
 .hero-arte { width: 100%; max-width: 400px; margin-left: auto; }
 .figura { display: block; width: 45%; aspect-ratio: 1; margin: 0 0 12px auto; }
-.hero-arte .retrato-pontos { width: 352px; max-width: 92%; }
-.retrato-pontos { position: relative; padding: 10px 10px 12px; border-radius: 22px; background: #0b0b0e; outline: 1px solid rgba(184,156,255,.45); z-index: 1; transform: rotate(-4deg); box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 90px rgba(154,107,255,.35); }
-.retrato-pontos canvas { display: block; width: 100%; aspect-ratio: 4/5; border-radius: 13px; }
+.hero-arte .filme { width: 352px; max-width: 92%; }
+.filme { position: relative; padding: 10px 10px 12px; border-radius: 22px; background: #0b0b0e; outline: 1px solid rgba(184,156,255,.45); z-index: 1; transform: rotate(-4deg); box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 90px rgba(154,107,255,.35); }
+.filme video { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; pointer-events: none; border-radius: 13px; }
 .janela { display: flex; align-items: center; gap: 6px; padding: 13px 16px; }
 .janela i { width: 9px; height: 9px; border-radius: 50%; background: rgba(184,156,255,.35); }
-.retrato-pontos .janela { padding: 3px 7px 11px; }
+.filme .janela { padding: 3px 7px 11px; }
 .janela > span { margin-left: auto; display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--lav-forte); }
 @media (max-width: 900px) {
   .hero-grade { grid-template-columns: 1fr; gap: 40px; }
